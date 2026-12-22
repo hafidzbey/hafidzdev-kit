@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HafidzDev Kit — Prototype Catalog (working title)</title>
+<meta name="description" content="Prototype catalog of copy-paste React/Tailwind UI components and coding-agent skills. Not yet in a public registry.">
+<style>
+  :root{
+    --bg:#07090f; --bg2:#0b0e17; --panel:#0e1220; --panel2:#11172a;
+    --line:#1e2742; --line2:#2a3760;
+    --text:#e8ecf8; --muted:#97a3c4; --faint:#64719a;
+    --cyan:#22d3ee; --violet:#8b5cf6; --pink:#f472b6; --green:#34d399; --amber:#fbbf24;
+    --radius:18px;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:rgba(34,211,238,.35)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  a{color:var(--cyan)}
+  button{font:inherit}
+
+  /* ---------- HERO ---------- */
+  header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(820px 420px at 88% -12%,rgba(139,92,246,.34),transparent 62%),
+      radial-gradient(720px 400px at -8% 8%,rgba(34,211,238,.22),transparent 60%),
+      linear-gradient(180deg,#0a0d18,#07090f)}
+  header.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(120,140,220,.07) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(120,140,220,.07) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(900px 520px at 50% 0%,#000 30%,transparent 78%);
+            mask-image:radial-gradient(900px 520px at 50% 0%,#000 30%,transparent 78%)}
+  .hero-inner{position:relative;padding:26px 0 52px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .logo-mark{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));color:#05070d;
+    font-family:var(--mono);font-weight:900;font-size:15px;box-shadow:0 8px 26px rgba(34,211,238,.35)}
+  .logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .badge-proto{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(251,191,36,.55);
+    background:rgba(251,191,36,.12);color:#fcd34d;font-weight:700;font-size:12px;letter-spacing:.05em;
+    padding:8px 13px;border-radius:999px;text-transform:uppercase}
+  .badge-proto::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:34px;margin-top:46px;align-items:center}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+  .eyebrow{font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:.04em}
+  .eyebrow::before{content:"$ ";color:var(--faint)}
+  h1{font-size:clamp(36px,6.4vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:850;margin:14px 0 16px}
+  h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet) 58%,var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{font-size:clamp(16px,2.3vw,19px);color:var(--muted);max-width:560px}
+  .hero-sub b{color:var(--text)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+    font-weight:750;border-radius:13px;min-height:50px;padding:13px 20px;font-size:15px;text-decoration:none;
+    transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(92deg,var(--cyan),#38bdf8);color:#04121a;box-shadow:0 10px 30px rgba(34,211,238,.30)}
+  .btn-primary:hover{box-shadow:0 12px 36px rgba(34,211,238,.45)}
+  .btn-ghost{background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--cyan)}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:30px;max-width:560px}
+  @media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{border:1px solid var(--line);background:rgba(14,18,32,.72);border-radius:14px;padding:13px 14px}
+  .stat b{display:block;font-family:var(--mono);font-size:21px;line-height:1.1}
+  .stat span{font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .stat .zero{color:var(--amber)}
+  /* terminal */
+  .term{border:1px solid var(--line2);border-radius:16px;background:#0a0e1a;overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(34,211,238,.06),0 0 60px rgba(139,92,246,.16)}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0d1222}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .dot.r{background:#f87171}.dot.y{background:#fbbf24}.dot.g{background:#34d399}
+  .term-title{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .term pre{padding:18px;font-family:var(--mono);font-size:13.5px;line-height:1.75;overflow-x:auto;color:#c7d2f2}
+  .term .c{color:#5b6b96}.term .p{color:var(--cyan)}.term .v{color:#c4b5fd}.term .s{color:#86efac}.term .w{color:#fcd34d}
+  .honest{margin-top:22px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.09);
+    border-radius:14px;padding:15px 17px;font-size:14px;color:#fde9bd;max-width:820px}
+  .honest b{color:#fcd34d}
+
+  /* ---------- CATALOG ---------- */
+  main{padding:40px 0 26px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.025em;font-weight:830}
+  .sec-sub{color:var(--muted);margin-top:6px;max-width:620px;font-size:15.5px}
+  .controls{position:sticky;top:0;z-index:30;margin:26px -20px 0;padding:14px 20px;
+    background:rgba(7,9,15,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line)}
+  .search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .search-box{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line2);
+    background:var(--panel);border-radius:13px;padding:0 14px;min-height:52px}
+  .search-box:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.22)}
+  .search-box svg{flex:none;color:var(--faint)}
+  .search-box input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;outline:none;min-height:50px}
+  .search-box input::placeholder{color:var(--faint)}
+  .kbd{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line2);
+    border-bottom-width:2px;border-radius:6px;padding:2px 7px;flex:none}
+  .result-count{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+  .result-count b{color:var(--cyan)}
+  .pills{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{flex:none;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line2);
+    background:var(--panel);color:var(--muted);font-weight:700;font-size:14px;padding:10px 16px;
+    border-radius:999px;cursor:pointer;min-height:44px;transition:all .15s}
+  .pill .n{font-family:var(--mono);font-size:11.5px;background:rgba(255,255,255,.08);border-radius:999px;padding:1px 8px}
+  .pill:hover{color:var(--text);border-color:var(--cyan)}
+  .pill.active{background:linear-gradient(92deg,var(--cyan),#38bdf8);color:#04121a;border-color:transparent}
+  .pill.active .n{background:rgba(4,18,26,.16)}
+  .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
+  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1040px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));overflow:hidden;
+    transition:border-color .18s,transform .18s,box-shadow .18s}
+  .card:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+  .card-body{padding:20px 20px 0;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cat{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;border:1px solid}
+  .cat-ui{color:var(--cyan);border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.09)}
+  .cat-skill{color:#c4b5fd;border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.12)}
+  .cat-util{color:#6ee7b7;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.09)}
+  .file{font-family:var(--mono);font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card h3{font-size:19px;letter-spacing:-.015em;line-height:1.25}
+  .card p{color:var(--muted);font-size:14.5px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);
+    background:rgba(255,255,255,.03);padding:3px 9px;border-radius:999px}
+  .preview{position:relative;margin:16px 20px 0;border:1px solid var(--line);border-radius:12px;background:#080b14;overflow:hidden}
+  .preview pre{padding:13px 14px;font-family:var(--mono);font-size:11.8px;line-height:1.65;color:#9fb0d8;
+    height:104px;overflow:hidden;white-space:pre}
+  .preview::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;
+    background:linear-gradient(180deg,transparent,#080b14)}
+  .preview::before{content:"";position:absolute;top:0;bottom:0;right:0;width:38px;z-index:1;
+    background:linear-gradient(90deg,transparent,#080b14)}
+  .card-actions{display:flex;gap:10px;padding:16px 20px 20px}
+  .btn-view{flex:1;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.45);color:#a5f3fc;
+    min-height:48px;border-radius:12px;font-weight:750;cursor:pointer;padding:12px 14px}
+  .btn-view:hover{background:rgba(34,211,238,.2)}
+  .btn-copy{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--text);
+    min-height:48px;border-radius:12px;font-weight:750;cursor:pointer;padding:12px 14px;transition:all .15s}
+  .btn-copy:hover{border-color:var(--cyan)}
+  .btn-copy.copied{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.6);color:#6ee7b7}
+  .empty{display:none;text-align:center;border:1.5px dashed var(--line2);border-radius:var(--radius);
+    padding:52px 24px;margin-top:26px;background:var(--panel)}
+  .empty.show{display:block}
+  .empty .big{font-family:var(--mono);font-size:30px;color:var(--faint)}
+  .empty h3{font-size:20px;margin:12px 0 6px}
+  .empty p{color:var(--muted);font-size:15px;max-width:420px;margin:0 auto 20px}
+
+  /* ---------- HOW / FOOTER ---------- */
+  .how{display:grid;grid-template-columns:1fr;gap:16px;margin:52px 0 8px}
+  @media(min-width:860px){.how{grid-template-columns:repeat(3,1fr)}}
+  .how-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:22px}
+  .how-card .step{font-family:var(--mono);color:var(--cyan);font-size:13px;font-weight:700}
+  .how-card h3{font-size:17.5px;margin:9px 0 7px}
+  .how-card p{color:var(--muted);font-size:14.5px}
+  .how-card code{font-family:var(--mono);font-size:12.5px;color:#a5f3fc;background:rgba(34,211,238,.1);
+    padding:2px 7px;border-radius:6px;word-break:break-all}
+  footer{padding:34px 0 52px}
+  .foot-card{border:1.5px dashed var(--line2);border-radius:var(--radius);padding:22px;background:var(--panel);
+    color:var(--muted);font-size:14px}
+  .foot-card b{color:var(--text)}
+  .foot-card ul{margin:10px 0 0 18px;display:grid;gap:5px}
+
+  /* ---------- MODAL ---------- */
+  .overlay{position:fixed;inset:0;z-index:60;background:rgba(3,5,10,.78);backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
+  .overlay.open{display:flex}
+  .modal{background:var(--bg2);border:1px solid var(--line2);width:100%;max-width:860px;max-height:92dvh;
+    display:flex;flex-direction:column;border-radius:22px 22px 0 0;box-shadow:0 -20px 70px rgba(0,0,0,.6);
+    animation:rise .22s ease-out}
+  @media(min-width:700px){.overlay{align-items:center;padding:24px}.modal{border-radius:22px;max-height:88dvh}}
+  @keyframes rise{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+  .modal-head{padding:22px 22px 0;display:flex;align-items:flex-start;gap:14px}
+  .modal-head .grow{flex:1;min-width:0}
+  .modal-head h3{font-size:23px;letter-spacing:-.02em;margin:9px 0 5px;line-height:1.2}
+  .modal-head p{color:var(--muted);font-size:15px}
+  .btn-close{flex:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);
+    background:rgba(255,255,255,.05);color:var(--text);font-size:20px;cursor:pointer;line-height:1}
+  .btn-close:hover{border-color:var(--pink);color:var(--pink)}
+  .modal-meta{display:flex;flex-wrap:wrap;gap:8px;padding:16px 22px 0}
+  .modal-body{padding:16px 22px;overflow-y:auto}
+  .code-box{border:1px solid var(--line);border-radius:14px;background:#070a12;overflow:hidden}
+  .code-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 14px;border-bottom:1px solid var(--line);background:#0c1120}
+  .code-bar .fname{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .code-box pre{padding:16px;font-family:var(--mono);font-size:12.8px;line-height:1.7;color:#c7d2f2;
+    overflow:auto;max-height:46dvh;white-space:pre}
+  .usage{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+  .usage h4{font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+  .usage p{color:var(--muted);font-size:14.5px}
+  .usage code{font-family:var(--mono);font-size:12.5px;color:#a5f3fc;background:rgba(34,211,238,.1);padding:2px 7px;border-radius:6px;word-break:break-all}
+  .modal-foot{padding:0 22px 22px;display:flex;gap:10px;flex-wrap:wrap}
+  .modal-foot .btn-copy,.modal-foot .btn-view{flex:1 1 200px;min-height:52px;font-size:15.5px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:80;
+    background:#0d2b1f;border:1px solid rgba(52,211,153,.6);color:#a7f3d0;font-weight:700;font-size:15px;
+    padding:14px 22px;border-radius:999px;transition:transform .25s;box-shadow:0 18px 44px rgba(0,0,0,.55);
+    max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">&lt;/&gt;</div>
+        <div>HafidzDev Kit<small>UI + agent skills</small></div>
+      </div>
+      <span class="badge-proto">Prototype catalog</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">hafidzdev-kit --catalog</p>
+        <h1>UI components &amp; agent skills you can <span class="grad">copy today.</span></h1>
+        <p class="hero-sub">A small, honest library for developers and coding-agent users: <b>React + Tailwind components</b> that drop into a project, and <b>SKILL.md playbooks</b> that stop your agent from shipping generic work. Every item below is a complete snippet — read it, copy it, adapt it.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#catalog">Browse the catalog ↓</a>
+          <a class="btn btn-ghost" href="#how">How to use an item</a>
+        </div>
+        <div class="stats" aria-label="Honest project status">
+          <div class="stat"><b id="stat-items">11</b><span>in catalog</span></div>
+          <div class="stat"><b class="zero">0</b><span>installs</span></div>
+          <div class="stat"><b class="zero">0</b><span>stars</span></div>
+          <div class="stat"><b class="zero">0</b><span>downloads</span></div>
+        </div>
+      </div>
+
+      <div class="term" aria-label="Terminal showing the honest current status">
+        <div class="term-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="term-title">zsh — hafidzdev-kit (prototype)</span>
+        </div>
+<pre><span class="c"># what works right now, in this page:</span>
+<span class="p">$</span> open catalog        <span class="s">✓ 11 real snippets</span>
+<span class="p">$</span> search "toast"      <span class="s">✓ filters live</span>
+<span class="p">$</span> copy snippet        <span class="s">✓ one click, full code</span>
+
+<span class="c"># what does NOT exist yet:</span>
+<span class="p">$</span> npx hafidzdev add toast
+<span class="w">⚠ registry not published — no installs,</span>
+<span class="w">  no stars, no downloads to report.</span>
+<span class="c"># copy-paste is the install method today.</span></pre>
+      </div>
+    </div>
+
+    <p class="honest"><b>Honest label:</b> this is a <b>prototype catalog</b> and “HafidzDev Kit” is a <b>working title</b>. Nothing here is in a public registry yet, there is no package to install, and the zeros above are real zeros. The snippets themselves are complete and usable by copy-paste.</p>
+  </div>
+</header>
+
+<main class="wrap" id="catalog">
+  <div class="sec-head">
+    <div>
+      <h2>The catalog</h2>
+      <p class="sec-sub">Search by name, tag, or keyword, then narrow by category. Open any item to read the full snippet before you copy it.</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="search-row">
+      <label class="search-box">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="Search components &amp; skills… e.g. toast, SEO, rupiah" autocomplete="off" aria-label="Search the catalog">
+        <span class="kbd" aria-hidden="true">/</span>
+      </label>
+      <span class="result-count" id="result-count" role="status"></span>
+    </div>
+    <div class="pills" id="pills" role="tablist" aria-label="Filter by category"></div>
+  </div>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <div class="empty" id="empty">
+    <div class="big" aria-hidden="true">∅</div>
+    <h3>Nothing matches that search</h3>
+    <p id="empty-text">No item fits the current search and category together. Try a shorter keyword, or reset both filters.</p>
+    <button class="btn btn-primary" id="reset" type="button">Reset search &amp; filters</button>
+  </div>
+
+  <section class="how" id="how" aria-label="How to use an item">
+    <div class="how-card">
+      <p class="step">01 / UI component</p>
+      <h3>Copy into your project</h3>
+      <p>Open an item, copy the snippet, and save it at the suggested path, e.g. <code>components/ui/toast-stack.tsx</code>. Components assume React + Tailwind; adjust class names to your design tokens.</p>
+    </div>
+    <div class="how-card">
+      <p class="step">02 / Agent skill</p>
+      <h3>Drop in as SKILL.md</h3>
+      <p>Skill items are complete <code>SKILL.md</code> files with frontmatter. Save one under your agent's skills folder, e.g. <code>.agents/skills/seo-meta-audit/SKILL.md</code>, and invoke it by name.</p>
+    </div>
+    <div class="how-card">
+      <p class="step">03 / Later, maybe</p>
+      <h3>One-command install</h3>
+      <p>The plan is a public registry so items install with one command. That registry <b>does not exist yet</b> — until it does, copy-paste is the honest install method and this page claims nothing more.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot-card">
+    <b>Prototype limits — read before you rely on this:</b>
+    <ul>
+      <li>“HafidzDev Kit” is a <b>working title</b>; brand/domain clash checks are still pending before any public release.</li>
+      <li>No public registry, package, GitHub release, downloads, stars, or installs exist yet — the zeros in the hero are the real numbers.</li>
+      <li>Snippets are original, self-contained starting points. They are not tested against your stack; review before production use.</li>
+      <li>This page runs fully offline in your browser. No account, no tracking, no network calls.</li>
+    </ul>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="grow">
+        <span class="cat" id="modal-cat"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+      </div>
+      <button class="btn-close" id="modal-close" type="button" aria-label="Close detail">✕</button>
+    </div>
+    <div class="modal-meta" id="modal-tags"></div>
+    <div class="modal-body">
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="fname" id="modal-file"></span>
+          <span class="fname" id="modal-lines"></span>
+        </div>
+        <pre id="modal-code" tabindex="0"></pre>
+      </div>
+      <div class="usage">
+        <h4>How to use it</h4>
+        <p id="modal-usage"></p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-copy" id="modal-copy" type="button">Copy full snippet</button>
+      <button class="btn-view" id="modal-back" type="button">Back to catalog</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const CATEGORIES = [
+  { id: "all",   label: "All items" },
+  { id: "ui",    label: "UI Components", catClass: "cat-ui" },
+  { id: "skill", label: "Agent Skills",  catClass: "cat-skill" },
+  { id: "util",  label: "Hooks & Utils", catClass: "cat-util" }
+];
+const CAT_LABEL = { ui: "UI Component", skill: "Agent Skill", util: "Hook / Util" };
+const CAT_CLASS = { ui: "cat-ui", skill: "cat-skill", util: "cat-util" };
+
+const ITEMS = [
+{
+  id: "command-palette",
+  name: "Command Palette (⌘K)",
+  cat: "ui",
+  file: "components/ui/command-palette.tsx",
+  desc: "Keyboard-first command menu with fuzzy filtering, arrow-key navigation, and grouped actions. Opens with Cmd/Ctrl+K, closes with Escape.",
+  tags: ["react", "tailwind", "keyboard", "dialog", "search"],
+  usage: "Render <code>&lt;CommandPalette actions={actions} /&gt;</code> once near your app root. Each action needs an <code>id</code>, <code>label</code>, optional <code>group</code> and <code>hint</code>, and a <code>run()</code> callback.",
+  code: `import { useEffect, useMemo, useRef, useState } from "react";
+
+export type CommandAction = {
+  id: string;
+  label: string;
+  group?: string;
+  hint?: string;
+  run: () => void;
+};
+
+export function CommandPalette({ actions }: { actions: CommandAction[] }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen((v) => !v);
+      }
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    if (open) { setQuery(""); setActive(0); inputRef.current?.focus(); }
+  }, [open ]);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return actions;
+    return actions.filter((a) =>
+      (a.label + " " + (a.group ?? "")).toLowerCase().includes(q));
+  }, [actions, query]);
+
+  if (!open) return null;
+
+  const choose = (a: CommandAction) => { setOpen(false); a.run(); };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-4 pt-[12vh]"
+         onClick={() => setOpen(false)}>
+      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-2xl"
+           onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+        <input ref={inputRef} value={query} placeholder="Type a command or search..."
+          className="w-full border-b border-white/10 bg-transparent px-5 py-4 text-base text-white outline-none placeholder:text-zinc-500"
+          onChange={(e) => { setQuery(e.target.value); setActive(0); }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") { e.preventDefault(); setActive((i) => Math.min(i + 1, results.length - 1)); }
+            if (e.key === "ArrowUp")   { e.preventDefault(); setActive((i) => Math.max(i - 1, 0)); }
+            if (e.key === "Enter" && results[active]) choose(results[active]);
+          }} />
+        <ul className="max-h-[46vh] overflow-y-auto p-2">
+          {results.length === 0 && (
+            <li className="px-3 py-8 text-center text-sm text-zinc-500">No matching command.</li>
+          )}
+          {results.map((a, i) => (
+            <li key={a.id}>
+              <button type="button" onClick={() => choose(a)} onMouseEnter={() => setActive(i)}
+                className={"flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm " +
+                  (i === active ? "bg-cyan-400/15 text-white" : "text-zinc-300")}>
+                <span>{a.group && <span className="mr-2 text-xs uppercase tracking-wide text-zinc-500">{a.group}</span>}{a.label}</span>
+                {a.hint && <kbd className="text-xs text-zinc-500">{a.hint}</kbd>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}`
+},
+{
+  id: "toast-stack",
+  name: "Toast Stack (no dependency)",
+  cat: "ui",
+  file: "components/ui/toast-stack.tsx",
+  desc: "Tiny toast system with a context provider, success/error/info variants, auto-dismiss, and manual close. No external toast library needed.",
+  tags: ["react", "tailwind", "toast", "notification", "context"],
+  usage: "Wrap your app in <code>&lt;ToastProvider&gt;</code>, then call <code>const toast = useToast(); toast.success(\"Saved\")</code> from any child component.",
+  code: `import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
+
+type ToastKind = "success" | "error" | "info";
+type Toast = { id: number; kind: ToastKind; message: string };
+
+const ToastCtx = createContext<{
+  push: (kind: ToastKind, message: string) => void;
+} | null>(null);
+
+const STYLES: Record<ToastKind, string> = {
+  success: "border-emerald-400/50 bg-emerald-950 text-emerald-100",
+  error:   "border-rose-400/50 bg-rose-950 text-rose-100",
+  info:    "border-cyan-400/50 bg-cyan-950 text-cyan-100",
+};
+
+export function ToastProvider({ children }: { children: ReactNode }) {
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const nextId = useRef(1);
+
+  const dismiss = useCallback((id: number) => {
+    setToasts((list) => list.filter((t) => t.id !== id));
+  }, []);
+
+  const push = useCallback((kind: ToastKind, message: string) => {
+    const id = nextId.current++;
+    setToasts((list) => [...list.slice(-3), { id, kind, message }]);
+    window.setTimeout(() => dismiss(id), 4200);
+  }, [dismiss]);
+
+  return (
+    <ToastCtx.Provider value={{ push }}>
+      {children}
+      <div className="pointer-events-none fixed bottom-4 left-1/2 z-[80] flex w-full max-w-sm -translate-x-1/2 flex-col gap-2 px-4 sm:left-auto sm:right-4 sm:translate-x-0 sm:px-0" aria-live="polite">
+        {toasts.map((t) => (
+          <div key={t.id} className={"pointer-events-auto flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-xl " + STYLES[t.kind]}>
+            <span>{t.message}</span>
+            <button type="button" aria-label="Dismiss" onClick={() => dismiss(t.id)}
+              className="shrink-0 rounded-md px-1 text-base leading-none opacity-70 hover:opacity-100">×</button>
+          </div>
+        ))}
+      </div>
+    </ToastCtx.Provider>
+  );
+}
+
+export function useToast() {
+  const ctx = useContext(ToastCtx);
+  if (!ctx) throw new Error("useToast must be used inside <ToastProvider>");
+  return {
+    success: (m: string) => ctx.push("success", m),
+    error:   (m: string) => ctx.push("error", m),
+    info:    (m: string) => ctx.push("info", m),
+  };
+}`
+},
+{
+  id: "pricing-toggle",
+  name: "Pricing Card with Monthly/Yearly Toggle",
+  cat: "ui",
+  file: "components/ui/pricing-toggle.tsx",
+  desc: "Pricing section with an animated billing-period toggle, per-plan feature lists, a highlighted popular plan, and honest yearly-savings math.",
+  tags: ["react", "tailwind", "pricing", "saas", "landing"],
+  usage: "Pass your real <code>plans</code> array (monthly price in your currency unit). Yearly price is computed as 10× monthly by default — change <code>YEARLY_MONTHS_CHARGED</code> if your discount differs, and keep the label honest.",
+  code: `import { useState } from "react";
+
+export type Plan = {
+  name: string;
+  monthly: number;          // price per month, in your currency unit
+  blurb: string;
+  features: string[];
+  popular?: boolean;
+  cta: string;
+};
+
+const YEARLY_MONTHS_CHARGED = 10; // pay 10 months, get 12
+
+export function PricingToggle({ plans, currency = "$" }: { plans: Plan[]; currency?: string }) {
+  const [yearly, setYearly] = useState(false);
+
+  return (
+    <section className="mx-auto w-full max-w-5xl px-4 py-14">
+      <div className="mb-10 flex items-center justify-center gap-3">
+        <span className={yearly ? "text-zinc-500" : "font-semibold text-white"}>Monthly</span>
+        <button type="button" role="switch" aria-checked={yearly} aria-label="Toggle yearly billing"
+          onClick={() => setYearly((v) => !v)}
+          className="relative h-8 w-14 rounded-full bg-cyan-400/25 ring-1 ring-cyan-300/40 transition">
+          <span className={"absolute top-1 h-6 w-6 rounded-full bg-cyan-300 transition-all " + (yearly ? "left-7" : "left-1")} />
+        </button>
+        <span className={yearly ? "font-semibold text-white" : "text-zinc-500"}>
+          Yearly <span className="ml-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-xs font-bold text-emerald-300">2 months free</span>
+        </span>
+      </div>
+
+      <div className="grid gap-5 md:grid-cols-3">
+        {plans.map((plan) => {
+          const total = yearly ? plan.monthly * YEARLY_MONTHS_CHARGED : plan.monthly;
+          const perMonth = yearly ? Math.round(total / 12) : plan.monthly;
+          return (
+            <article key={plan.name}
+              className={"flex flex-col rounded-3xl border p-6 " + (plan.popular
+                ? "border-cyan-300/60 bg-cyan-400/[0.07] shadow-[0_0_50px_rgba(34,211,238,0.15)]"
+                : "border-white/10 bg-zinc-900")}>
+              {plan.popular && <p className="mb-3 text-xs font-bold uppercase tracking-widest text-cyan-300">Most popular</p>}
+              <h3 className="text-lg font-bold text-white">{plan.name}</h3>
+              <p className="mt-1 text-sm text-zinc-400">{plan.blurb}</p>
+              <p className="mt-5 text-4xl font-extrabold text-white">
+                {currency}{perMonth.toLocaleString()}
+                <span className="text-sm font-medium text-zinc-500"> / month</span>
+              </p>
+              <p className="mt-1 h-5 text-xs text-zinc-500">
+                {yearly ? "Billed " + currency + total.toLocaleString() + " once a year" : "Billed monthly, cancel anytime"}
+              </p>
+              <ul className="mt-5 flex-1 space-y-2.5 text-sm text-zinc-300">
+                {plan.features.map((f) => (
+                  <li key={f} className="flex gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>{f}</li>
+                ))}
+              </ul>
+              <button type="button"
+                className={"mt-7 min-h-12 rounded-xl px-4 py-3 font-bold transition " + (plan.popular
+                  ? "bg-cyan-300 text-zinc-950 hover:bg-cyan-200"
+                  : "bg-white/10 text-white hover:bg-white/15")}>
+                {plan.cta}
+              </button>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}`
+},
+{
+  id: "data-table-states",
+  name: "Data Table with Loading / Empty / Error States",
+  cat: "ui",
+  file: "components/ui/data-table.tsx",
+  desc: "Generic table that forces you to handle the three states most dashboards forget: skeleton loading, a real empty state, and a retryable error.",
+  tags: ["react", "tailwind", "table", "dashboard", "states", "typescript"],
+  usage: "Define <code>columns</code> with a <code>render(row)</code> function per column and pass <code>status</code> from your fetch layer. The empty and error states render instead of a blank grid.",
+  code: `import type { ReactNode } from "react";
+
+export type Column<Row> = {
+  key: string;
+  header: string;
+  render: (row: Row) => ReactNode;
+  align?: "left" | "right";
+};
+
+type Props<Row> = {
+  columns: Column<Row>[];
+  rows: Row[];
+  rowKey: (row: Row) => string;
+  status: "loading" | "ready" | "error";
+  errorMessage?: string;
+  onRetry?: () => void;
+  emptyTitle?: string;
+  emptyHint?: string;
+};
+
+export function DataTable<Row>(props: Props<Row>) {
+  const { columns, rows, rowKey, status } = props;
+
+  if (status === "loading") {
+    return (
+      <div className="overflow-hidden rounded-2xl border border-white/10" aria-busy="true" aria-label="Loading table">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <div key={i} className="flex gap-4 border-b border-white/5 px-5 py-4 last:border-0">
+            {columns.map((c) => (
+              <div key={c.key} className="h-4 flex-1 animate-pulse rounded bg-white/10" />
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (status === "error") {
+    return (
+      <div className="rounded-2xl border border-rose-400/40 bg-rose-950/40 px-6 py-10 text-center">
+        <p className="font-bold text-rose-200">Could not load this data.</p>
+        <p className="mt-1 text-sm text-rose-200/70">{props.errorMessage ?? "Something went wrong on our side."}</p>
+        {props.onRetry && (
+          <button type="button" onClick={props.onRetry}
+            className="mt-5 min-h-11 rounded-xl bg-rose-400 px-5 py-2.5 font-bold text-rose-950 hover:bg-rose-300">
+            Try again
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  if (rows.length === 0) {
+    return (
+      <div className="rounded-2xl border border-dashed border-white/15 px-6 py-12 text-center">
+        <p className="text-lg font-bold text-white">{props.emptyTitle ?? "Nothing here yet"}</p>
+        <p className="mx-auto mt-1 max-w-sm text-sm text-zinc-400">
+          {props.emptyHint ?? "When records exist, they will show up in this table."}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="overflow-x-auto rounded-2xl border border-white/10">
+      <table className="w-full min-w-[560px] text-left text-sm">
+        <thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400">
+          <tr>
+            {columns.map((c) => (
+              <th key={c.key} className={"px-5 py-3.5 font-semibold " + (c.align === "right" ? "text-right" : "")}>{c.header}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-white/5 text-zinc-200">
+          {rows.map((row) => (
+            <tr key={rowKey(row)} className="transition hover:bg-white/[0.03]">
+              {columns.map((c) => (
+                <td key={c.key} className={"px-5 py-3.5 " + (c.align === "right" ? "text-right" : "")}>{c.render(row)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}`
+},
+{
+  id: "form-field",
+  name: "Accessible Form Field with Inline Errors",
+  cat: "ui",
+  file: "components/ui/form-field.tsx",
+  desc: "Label, hint, and error wiring done right: aria-describedby, aria-invalid, 16px input text so iOS does not zoom, and a comfortable 48px tap target.",
+  tags: ["react", "tailwind", "form", "accessibility", "input", "validation"],
+  usage: "Use it for every text-like input: <code>&lt;FormField id=\"email\" label=\"Email\" error={errors.email} … /&gt;</code>. Errors appear under the field and are announced to screen readers.",
+  code: `import { useId, type InputHTMLAttributes } from "react";
+
+type Props = InputHTMLAttributes<HTMLInputElement> & {
+  label: string;
+  hint?: string;
+  error?: string;
+};
+
+export function FormField({ label, hint, error, id, className = "", ...inputProps }: Props) {
+  const autoId = useId();
+  const fieldId = id ?? autoId;
+  const hintId = hint ? fieldId + "-hint" : undefined;
+  const errorId = error ? fieldId + "-error" : undefined;
+  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+
+  return (
+    <div className="w-full">
+      <label htmlFor={fieldId} className="mb-1.5 block text-sm font-semibold text-zinc-200">
+        {label}
+        {inputProps.required && <span className="ml-1 text-rose-300" aria-hidden="true">*</span>}
+      </label>
+      {hint && !error && (
+        <p id={hintId} className="mb-2 text-[13px] text-zinc-500">{hint}</p>
+      )}
+      <input
+        id={fieldId}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
+        className={"min-h-12 w-full rounded-xl border bg-zinc-900 px-4 py-3 text-base text-white outline-none transition placeholder:text-zinc-600 focus:ring-2 " +
+          (error
+            ? "border-rose-400/70 focus:border-rose-300 focus:ring-rose-400/30"
+            : "border-white/15 focus:border-cyan-300 focus:ring-cyan-400/25") +
+          " " + className}
+        {...inputProps}
+      />
+      {error && (
+        <p id={errorId} role="alert" className="mt-2 flex items-start gap-1.5 text-sm font-medium text-rose-300">
+          <span aria-hidden="true">⚠</span>
+          <span>{error}</span>
+        </p>
+      )}
+    </div>
+  );
+}
+
+// Usage:
+// <FormField label="Work email" type="email" required
+//   placeholder="you@company.com"
+//   hint="We only use this for sign-in."
+//   error={errors.email} value={email}
+//   onChange={(e) => setEmail(e.target.value)} />`
+},
+{
+  id: "skill-landing-qa",
+  name: "Skill: Landing Page QA Before You Ship",
+  cat: "skill",
+  file: ".agents/skills/landing-page-qa/SKILL.md",
+  desc: "Agent playbook that forces a real QA pass on a landing page: mobile 390px and desktop screenshots, every CTA followed to its destination, no invented proof.",
+  tags: ["skill", "qa", "landing-page", "mobile", "screenshots"],
+  usage: "Save as <code>.agents/skills/landing-page-qa/SKILL.md</code> (or your agent's skills folder), then ask the agent to “run landing-page-qa on this page” before calling any page done.",
+  code: `---
+name: landing-page-qa
+description: QA a landing page before reporting it done. Use after building or editing any marketing/product page, and before scaling a page template to more products.
+---
+
+# Landing Page QA
+
+Never report a page as done from code alone. Verify the rendered page.
+
+## Checklist
+
+1. **Render it.** Open the page in a real browser (headless is fine).
+   Capture screenshots at 390px (mobile) and 1280px (desktop).
+   Look at both images yourself before reporting.
+2. **No visual defects.** Check for: text cut off or overlapping,
+   buttons smaller than 44px tall, horizontal scrolling on mobile,
+   images stretched or blurry, contrast too low to read.
+3. **Follow every CTA.** Click each call-to-action and confirm the
+   destination loads and is the right page (product, checkout, form).
+   A button that 404s or loops back to the same page is a failure,
+   even if the page itself looks perfect.
+4. **Read every word.** Fix typos, placeholder text, and lorem ipsum.
+   Prices, discounts, and deadlines must match the real offer.
+5. **No invented proof.** Testimonials, user counts, star ratings,
+   and "as seen in" logos must come from real, supplied sources.
+   If there is no real proof yet, leave the slot empty or remove it.
+   Never generate a testimonial.
+6. **Forms actually submit.** Send one test submission end to end
+   and confirm where it lands (inbox, sheet, database). A form that
+   only shows a success message locally is not verified.
+7. **Report honestly.** State what was checked, what passed, what
+   failed, and what could not be verified. Attach the screenshots.
+   "Looks fine in code" is not a QA result.
+
+## Scaling rule
+
+An approved sample does not approve the batch. When generating many
+pages from one template, spot-check the first, a middle, and the
+last page at both widths, and follow at least one CTA per batch.`
+},
+{
+  id: "skill-seo-meta",
+  name: "Skill: SEO Meta & Open Graph Audit",
+  cat: "skill",
+  file: ".agents/skills/seo-meta-audit/SKILL.md",
+  desc: "Agent playbook to audit title, description, canonical, Open Graph, and heading structure of a page, then fix them without keyword stuffing.",
+  tags: ["skill", "seo", "meta", "open-graph", "audit"],
+  usage: "Save as <code>.agents/skills/seo-meta-audit/SKILL.md</code>, then ask the agent to “run seo-meta-audit” on a URL or HTML file. It reports findings first, edits second.",
+  code: `---
+name: seo-meta-audit
+description: Audit and fix SEO meta tags, Open Graph cards, canonical URLs, and heading structure for a web page. Use when publishing a page, blog post, or product listing.
+---
+
+# SEO Meta & Open Graph Audit
+
+Audit first, report findings, then fix. Never silently rewrite a
+page's positioning.
+
+## Check, in order
+
+1. **Title tag** — one per page, roughly 50-60 characters, primary
+   keyword near the front, brand at the end. No duplicates across
+   pages, no ALL CAPS, no keyword stuffing.
+2. **Meta description** — 140-160 characters, written for a human
+   deciding whether to click: what it is, who it is for, one proof
+   or differentiator. Must be true; no invented numbers.
+3. **Canonical URL** — present, absolute, and pointing at the
+   preferred version (https, correct www/non-www, no tracking
+   parameters). Flag canonicals that point to a different page.
+4. **Open Graph + Twitter card** — og:title, og:description,
+   og:image (1200x630, absolute URL, file actually reachable),
+   og:type, twitter:card=summary_large_image. Verify the image URL
+   returns 200; a broken og:image is worse than none.
+5. **Headings** — exactly one h1 that matches the page's promise,
+   h2/h3 in logical order, no heading used purely for styling.
+6. **Images** — meaningful alt text on content images, empty alt
+   on decoration, width/height set to avoid layout shift.
+7. **Indexing signals** — no accidental noindex, robots.txt does
+   not block the page, URL is human-readable and stable.
+
+## Output format
+
+- Table: check | status (pass/fail) | evidence (exact current value)
+- Then the proposed replacement values, ready to paste.
+- Apply edits only after the user approves the proposed copy,
+  unless they asked you to fix directly.
+
+## Hard rules
+
+- Never invent statistics, ratings, or review counts for schema.
+- Structured data (JSON-LD) must describe content visible on the
+  page. No fake FAQ or aggregateRating blocks.`
+},
+{
+  id: "skill-followup-draft",
+  name: "Skill: Polite Follow-Up Draft (No Spam)",
+  cat: "skill",
+  file: ".agents/skills/polite-followup/SKILL.md",
+  desc: "Agent playbook that turns call notes into one specific, polite follow-up draft — problem and solution first, price only when scope is clear, never a blast.",
+  tags: ["skill", "follow-up", "sales", "email", "whatsapp", "copywriting"],
+  usage: "Save as <code>.agents/skills/polite-followup/SKILL.md</code>. Give the agent your call notes and ask for a follow-up draft; it returns one draft for your approval, it never sends anything itself.",
+  code: `---
+name: polite-followup
+description: Draft one specific, polite follow-up message from call or chat notes. Use after a sales/client call, a demo, or an unanswered proposal. Draft only — never send without human approval.
+---
+
+# Polite Follow-Up Draft
+
+Goal: one message the recipient is glad to receive, that moves a
+real conversation one step forward.
+
+## Inputs you need (ask if missing, do not invent)
+
+- Who the recipient is and what they said their problem is,
+  in their words if possible.
+- What was agreed or left open on the call.
+- The single next step you are proposing (call, sample, quote).
+
+## Structure of the draft
+
+1. **Specific opener** — reference something real from the
+   conversation. No "just checking in", no "hope you're well"
+   filler, no fake familiarity.
+2. **Problem, restated briefly** — one or two sentences showing
+   you understood their situation.
+3. **Solution sketch** — what you would do about it, concrete
+   enough to picture, short enough to read in 20 seconds.
+4. **One clear next step** — a question that is easy to answer,
+   with a concrete option ("Thursday 10:00 or 15:00?") instead
+   of "let me know".
+5. **Easy exit** — one line that makes saying no costless.
+   Pressure kills replies; an exit invites them.
+
+## Hard rules
+
+- **No price in the first follow-up** unless the recipient asked
+  for it or scope is already agreed. Lead with problem + solution.
+- Never invent results, client names, testimonials, deadlines,
+  or scarcity ("only 2 slots left") that are not real.
+- One recipient, one tailored draft. Never produce a blast
+  template with merge fields for scraped contacts.
+- Match the channel: email can carry a short list; WhatsApp/chat
+  must be shorter, plain text, no subject-line thinking.
+- Output the draft plus a one-line note on what you assumed.
+  The human approves and sends; the agent never sends.`
+},
+{
+  id: "skill-code-review",
+  name: "Skill: Honest Code Review Checklist",
+  cat: "skill",
+  file: ".agents/skills/code-review/SKILL.md",
+  desc: "Agent playbook for reviewing a diff like a careful senior: correctness and security first, evidence for every finding, no style-only nitpick storms.",
+  tags: ["skill", "code-review", "security", "diff", "quality"],
+  usage: "Save as <code>.agents/skills/code-review/SKILL.md</code>, then ask the agent to “review this diff with the code-review skill”. Findings come back ranked by severity with file:line evidence.",
+  code: `---
+name: code-review
+description: Review a code diff or pull request for correctness, security, and maintainability, with evidence-backed findings ranked by severity. Use before merging or shipping.
+---
+
+# Honest Code Review
+
+Review the change that exists, not the one you would have written.
+
+## Order of attention
+
+1. **Correctness** — logic errors, off-by-one, null/empty cases,
+   race conditions, error paths that swallow failures silently.
+   Trace at least one unhappy path per changed function.
+2. **Security** — secrets in code or logs, injection (SQL, HTML,
+   shell), missing auth/permission checks on new endpoints,
+   user input trusted without validation, unsafe redirects.
+3. **Data safety** — destructive migrations, deletes without
+   guards, missing transactions where partial writes corrupt state.
+4. **Performance** — N+1 queries, unbounded loops over user data,
+   blocking work on a request path. Flag only with a plausible
+   scale story, not speculation.
+5. **Tests** — does a test fail if this change is reverted?
+   New behavior without a test is a finding, not a footnote.
+6. **Readability** — naming and structure, only where it will
+   mislead the next reader. No formatting nitpicks a linter owns.
+
+## How to report
+
+- Rank findings: **blocker / should-fix / nit**. Blockers first.
+- Every finding cites file and line, quotes the relevant code,
+  and explains the concrete failure it can cause.
+- Separate facts ("this throws when the list is empty") from
+  opinions ("I would name this differently").
+- If you ran the tests or the app, say so and show the result.
+  If you did not run anything, say that too.
+- End with a verdict: approve, approve with fixes, or request
+  changes — and the smallest change that would flip the verdict.
+
+## Hard rules
+
+- Never approve code you did not actually read.
+- Never invent line numbers, test results, or runtime behavior.
+- Praise what is genuinely good, briefly and specifically.`
+},
+{
+  id: "use-debounced-search",
+  name: "useDebouncedSearch Hook",
+  cat: "util",
+  file: "hooks/use-debounced-search.ts",
+  desc: "Debounced search state with race-condition protection: stale responses are discarded, loading and error states are explicit, empty query short-circuits.",
+  tags: ["react", "hook", "search", "debounce", "typescript", "fetch"],
+  usage: "Call <code>const { query, setQuery, results, status } = useDebouncedSearch(fetcher)</code> where <code>fetcher(query, signal)</code> returns a promise. Pass the <code>signal</code> to <code>fetch</code> so in-flight requests abort.",
+  code: `import { useEffect, useRef, useState } from "react";
+
+type Status = "idle" | "loading" | "ready" | "error";
+
+type Fetcher<T> = (query: string, signal: AbortSignal) => Promise<T[]>;
+
+export function useDebouncedSearch<T>(fetcher: Fetcher<T>, delayMs = 300) {
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<T[]>([]);
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState<string | null>(null);
+  const requestSeq = useRef(0);
+
+  useEffect(() => {
+    const q = query.trim();
+    if (!q) {
+      setResults([]);
+      setStatus("idle");
+      setError(null);
+      return;
+    }
+
+    setStatus("loading");
+    const seq = ++requestSeq.current;
+    const controller = new AbortController();
+
+    const timer = window.setTimeout(async () => {
+      try {
+        const data = await fetcher(q, controller.signal);
+        if (seq !== requestSeq.current) return; // stale response, drop it
+        setResults(data);
+        setStatus("ready");
+        setError(null);
+      } catch (err) {
+        if (controller.signal.aborted || seq !== requestSeq.current) return;
+        setResults([]);
+        setStatus("error");
+        setError(err instanceof Error ? err.message : "Search failed. Please retry.");
+      }
+    }, delayMs);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+    // fetcher identity: wrap it in useCallback at the call site,
+    // or inline a stable module-level function.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, delayMs]);
+
+  return { query, setQuery, results, status, error };
+}
+
+// Usage:
+// const search = useDebouncedSearch<Product>(async (q, signal) => {
+//   const res = await fetch("/api/products?q=" + encodeURIComponent(q), { signal });
+//   if (!res.ok) throw new Error("Search request failed (" + res.status + ")");
+//   return res.json();
+// });`
+},
+{
+  id: "format-rupiah",
+  name: "formatRupiah + Compact Number Utils",
+  cat: "util",
+  file: "lib/format.ts",
+  desc: "Indonesian currency and compact-number formatting done with Intl: Rp1.500.000, Rp1,5 jt, 2,4 rb — plus a parser that reads typed rupiah back into a number.",
+  tags: ["typescript", "rupiah", "currency", "intl", "indonesia", "format"],
+  usage: "Import <code>formatRupiah(1500000)</code> for prices, <code>formatCompactID(2400)</code> for dashboard counts, and <code>parseRupiahInput(\"1.500.000\")</code> when a seller types a price by hand.",
+  code: `// lib/format.ts — Indonesian number formatting helpers.
+// Uses the platform Intl API; no dependency, works in browser + Node.
+
+const rupiah = new Intl.NumberFormat("id-ID", {
+  style: "currency",
+  currency: "IDR",
+  maximumFractionDigits: 0, // rupiah prices are whole numbers in practice
+});
+
+const compactID = new Intl.NumberFormat("id-ID", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+const groupedID = new Intl.NumberFormat("id-ID", {
+  maximumFractionDigits: 0,
+});
+
+/** 1500000 -> "Rp1.500.000" ; null/NaN -> "Rp0" (never render "RpNaN") */
+export function formatRupiah(value: number | null | undefined): string {
+  if (value == null || !Number.isFinite(value)) return "Rp0";
+  return rupiah.format(Math.round(value));
+}
+
+/** 2400 -> "2,4 rb" ; 1500000 -> "1,5 jt" ; for counts, not prices */
+export function formatCompactID(value: number | null | undefined): string {
+  if (value == null || !Number.isFinite(value)) return "0";
+  return compactID.format(value);
+}
+
+/** 1500000 -> "1.500.000" (grouped, no currency symbol) */
+export function formatGroupedID(value: number | null | undefined): string {
+  if (value == null || !Number.isFinite(value)) return "0";
+  return groupedID.format(Math.round(value));
+}
+
+/**
+ * Parse a hand-typed price back into a number.
+ * "Rp1.500.000" -> 1500000 ; "1,5jt" -> 1500000 ; "250rb" -> 250000
+ * Returns null when the text is not a recognizable amount,
+ * so the caller can show a validation error instead of saving 0.
+ */
+export function parseRupiahInput(raw: string): number | null {
+  const text = raw.trim().toLowerCase().replace(/^rp\\s*/, "");
+  if (!text) return null;
+
+  const suffix = text.match(/(jt|juta|rb|ribu|k)$/);
+  const multiplier = !suffix ? 1
+    : (suffix[1] === "jt" || suffix[1] === "juta") ? 1_000_000
+    : 1_000;
+
+  const numericPart = suffix ? text.slice(0, -suffix[1].length) : text;
+  // id-ID: "." groups thousands, "," is the decimal separator.
+  const normalized = numericPart.replace(/\\./g, "").replace(",", ".");
+  if (!/^\\d+(\\.\\d+)?$/.test(normalized)) return null;
+
+  return Math.round(parseFloat(normalized) * multiplier);
+}`
+}
+];
+
+const state = { query: "", cat: "all", openId: null };
+const grid = document.getElementById("grid");
+const emptyBox = document.getElementById("empty");
+const emptyText = document.getElementById("empty-text");
+const resultCount = document.getElementById("result-count");
+const searchInput = document.getElementById("search");
+const pillsBox = document.getElementById("pills");
+const overlay = document.getElementById("overlay");
+const toast = document.getElementById("toast");
+let toastTimer = null;
+let lastFocused = null;
+
+document.getElementById("stat-items").textContent = String(ITEMS.length);
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) { /* fall through to the textarea fallback */ }
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+async function copyItem(item, button) {
+  const ok = await copyText(item.code);
+  if (ok) {
+    const original = button.dataset.label || button.textContent;
+    button.dataset.label = original;
+    button.textContent = "✓ Copied — tersalin!";
+    button.classList.add("copied");
+    showToast("✓ " + item.name + " copied — tersalin, siap ditempel.");
+    window.setTimeout(() => {
+      button.textContent = original;
+      button.classList.remove("copied");
+    }, 2200);
+  } else {
+    showToast("Copy failed in this browser — open the item and select the code manually.");
+  }
+  return ok;
+}
+
+function matches(item) {
+  if (state.cat !== "all" && item.cat !== state.cat) return false;
+  const q = state.query.trim().toLowerCase();
+  if (!q) return true;
+  const haystack = [item.name, item.desc, item.file, CAT_LABEL[item.cat], item.tags.join(" ")]
+    .join(" ").toLowerCase();
+  return q.split(/\s+/).every((word) => haystack.includes(word));
+}
+
+function renderPills() {
+  pillsBox.innerHTML = CATEGORIES.map((c) => {
+    const n = c.id === "all" ? ITEMS.length : ITEMS.filter((i) => i.cat === c.id).length;
+    const active = state.cat === c.id;
+    return '<button type="button" role="tab" aria-selected="' + active + '" data-cat="' + c.id +
+      '" class="pill' + (active ? " active" : "") + '">' + c.label +
+      ' <span class="n">' + n + "</span></button>";
+  }).join("");
+  pillsBox.querySelectorAll(".pill").forEach((btn) => {
+    btn.addEventListener("click", () => { state.cat = btn.dataset.cat; render(); });
+  });
+}
+
+function render() {
+  renderPills();
+  const visible = ITEMS.filter(matches);
+  resultCount.innerHTML = "showing <b>" + visible.length + "</b> / " + ITEMS.length + " items";
+
+  grid.innerHTML = visible.map((item) => {
+    const previewLines = item.code.split("\n").slice(0, 7).join("\n");
+    return '<article class="card">' +
+      '<div class="card-body">' +
+        '<div class="card-top"><span class="cat ' + CAT_CLASS[item.cat] + '">' + CAT_LABEL[item.cat] + "</span>" +
+        '<span class="file">' + escapeHtml(item.file.split("/").pop()) + "</span></div>" +
+        "<h3>" + escapeHtml(item.name) + "</h3>" +
+        "<p>" + escapeHtml(item.desc) + "</p>" +
+        '<div class="tags">' + item.tags.map((t) => '<span class="tag">#' + escapeHtml(t) + "</span>").join("") + "</div>" +
+      "</div>" +
+      '<div class="preview" aria-hidden="true"><pre>' + escapeHtml(previewLines) + "</pre></div>" +
+      '<div class="card-actions">' +
+        '<button type="button" class="btn-view" data-view="' + item.id + '">View snippet</button>' +
+        '<button type="button" class="btn-copy" data-copy="' + item.id + '">Copy</button>' +
+      "</div>" +
+    "</article>";
+  }).join("");
+
+  grid.querySelectorAll("[data-view]").forEach((btn) => {
+    btn.addEventListener("click", () => openDetail(btn.dataset.view));
+  });
+  grid.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = ITEMS.find((i) => i.id === btn.dataset.copy);
+      if (item) copyItem(item, btn);
+    });
+  });
+
+  if (visible.length === 0) {
+    const catLabel = CATEGORIES.find((c) => c.id === state.cat).label;
+    emptyText.textContent = 'No item matches "' + state.query.trim() + '" inside ' + catLabel +
+      ". Try a shorter keyword, or reset both filters.";
+    emptyBox.classList.add("show");
+    grid.style.display = "none";
+  } else {
+    emptyBox.classList.remove("show");
+    grid.style.display = "";
+  }
+}
+
+function openDetail(id) {
+  const item = ITEMS.find((i) => i.id === id);
+  if (!item) return;
+  state.openId = id;
+  lastFocused = document.activeElement;
+  const catEl = document.getElementById("modal-cat");
+  catEl.textContent = CAT_LABEL[item.cat];
+  catEl.className = "cat " + CAT_CLASS[item.cat];
+  document.getElementById("modal-title").textContent = item.name;
+  document.getElementById("modal-desc").textContent = item.desc;
+  document.getElementById("modal-tags").innerHTML =
+    item.tags.map((t) => '<span class="tag">#' + escapeHtml(t) + "</span>").join("");
+  document.getElementById("modal-file").textContent = item.file;
+  document.getElementById("modal-lines").textContent = item.code.split("\n").length + " lines";
+  document.getElementById("modal-code").textContent = item.code;
+  document.getElementById("modal-usage").innerHTML = item.usage;
+  const copyBtn = document.getElementById("modal-copy");
+  copyBtn.textContent = "Copy full snippet";
+  copyBtn.classList.remove("copied");
+  delete copyBtn.dataset.label;
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("modal-close").focus();
+}
+
+function closeDetail() {
+  overlay.classList.remove("open");
+  document.body.style.overflow = "";
+  state.openId = null;
+  if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+}
+
+searchInput.addEventListener("input", () => { state.query = searchInput.value; render(); });
+document.getElementById("reset").addEventListener("click", () => {
+  state.query = "";
+  state.cat = "all";
+  searchInput.value = "";
+  render();
+  searchInput.focus();
+});
+document.getElementById("modal-close").addEventListener("click", closeDetail);
+document.getElementById("modal-back").addEventListener("click", closeDetail);
+overlay.addEventListener("click", (e) => { if (e.target === overlay) closeDetail(); });
+document.getElementById("modal-copy").addEventListener("click", (e) => {
+  const item = ITEMS.find((i) => i.id === state.openId);
+  if (item) copyItem(item, e.currentTarget);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && overlay.classList.contains("open")) closeDetail();
+  if (e.key === "/" && document.activeElement !== searchInput &&
+      !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    searchInput.focus();
+    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+  }
+});
+
+render();
+</script>
+</body>
+</html>
