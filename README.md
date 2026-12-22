@@ -6,7 +6,6 @@
 <p align="center"><strong>UI components and agent skills, ready to ship.</strong></p>
 <p align="center">
   <img alt="Status" src="https://img.shields.io/badge/status-prototype%20wave%202-111827">
-  <img alt="Founder" src="https://img.shields.io/badge/founder-Abdulloh%20Hafidz-111827">
 </p>
 
 ## Status
@@ -76,10 +75,7 @@ Prinsip: rahasia hanya lewat environment variables (lihat `.env.example`, tanpa 
 | Tipografi | Headline: Inter/Geist-style sans tebal. Kode: JetBrains Mono. Wordmark monospace-accent untuk rasa developer. |
 | Voice/tone | English-first, teknis, ringkas. Tunjukkan kode dan preview, bukan janji marketing. |
 
-## Founder
-
-Dibangun oleh **Abdulloh Hafidz** (Hafidz Dev) — full-stack developer & SEO dari Indonesia.
-Portfolio: [abdullohhafidz.web.id](https://abdullohhafidz.web.id)
+## Prinsip
 
 Produk ini bagian dari portofolio 10 produk yang dibangun bertahap dengan prinsip:
 produk benar-benar dipakai user nyata dulu, baru fitur dan credit menyusul.
